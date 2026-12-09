@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kanal Analiz Sunumu — @DiasporaRoots &amp; @Machines_of_War</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #f8fafc;
+    --card: #ffffff;
+    --ink: #0f172a;
+    --muted: #475569;
+    --line: #e2e8f0;
+    --accent: #1d4ed8;
+    --emerald: #047857;
+    --emerald-bg: #ecfdf5;
+    --amber: #b45309;
+    --amber-bg: #fffbeb;
+    --indigo: #4338ca;
+    --indigo-bg: #eef2ff;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Jost', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    line-height: 1.55;
+    font-size: 14.5px;
+    padding: 20px 14px 44px;
+  }
+  .wrap { max-width: 980px; margin: 0 auto; }
+  .hero {
+    background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+    color: #fff;
+    border-radius: 14px;
+    padding: 22px 24px;
+    margin-bottom: 16px;
+  }
+  .hero h1 { font-size: 21px; font-weight: 700; letter-spacing: -0.2px; margin-bottom: 4px; }
+  .hero p { color: #cbd5e1; font-size: 13.5px; }
+  .kpis {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+    margin-top: 14px;
+  }
+  .kpi {
+    background: rgba(255,255,255,0.08);
+    border: 1px solid rgba(255,255,255,0.12);
+    border-radius: 10px;
+    padding: 9px 12px;
+  }
+  .kpi b { display: block; font-size: 17px; color: #fff; }
+  .kpi span { font-size: 11.5px; color: #cbd5e1; }
+
+  .tabs {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+    margin-bottom: 14px;
+  }
+  .tab-btn {
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    padding: 8px 14px;
+    border-radius: 9px;
+    border: 1px solid var(--line);
+    background: var(--card);
+    color: var(--muted);
+    cursor: pointer;
+    transition: all 0.15s ease;
+  }
+  .tab-btn:hover { border-color: #94a3b8; color: var(--ink); }
+  .tab-btn.active {
+    background: var(--ink);
+    color: #fff;
+    border-color: var(--ink);
+  }
+
+  .panel { display: none; }
+  .panel.active { display: block; }
+
+  .card {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 18px 20px;
+    margin-bottom: 14px;
+  }
+  .card h2 {
+    font-size: 16px;
+    font-weight: 700;
+    margin-bottom: 10px;
+    display: flex;
+    align-items: center;
+    gap: 7px;
+  }
+  .card h3 { font-size: 14.5px; font-weight: 600; margin: 12px 0 6px; color: var(--ink); }
+  .card p { margin-bottom: 9px; color: #1e293b; }
+  .card ul { padding-left: 18px; margin-bottom: 10px; }
+  .card li { margin-bottom: 5px; }
+  .muted { color: var(--muted); font-size: 12.5px; }
+
+  .grid-2 {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+  }
+  .pill {
+    display: inline-block;
+    font-size: 11.5px;
+    font-weight: 600;
+    padding: 2px 8px;
+    border-radius: 99px;
+  }
+  .pill-green { background: var(--emerald-bg); color: var(--emerald); }
+  .pill-amber { background: var(--amber-bg); color: var(--amber); }
+  .pill-indigo { background: var(--indigo-bg); color: var(--indigo); }
+
+  .note-box {
+    background: #f1f5f9;
+    border-left: 3px solid var(--ink);
+    padding: 10px 13px;
+    border-radius: 0 8px 8px 0;
+    font-size: 13px;
+    margin-top: 8px;
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+  }
+  th, td {
+    text-align: left;
+    padding: 8px 9px;
+    border-bottom: 1px solid var(--line);
+  }
+  th {
+    background: #f8fafc;
+    font-weight: 600;
+    font-size: 12px;
+    color: var(--muted);
+    white-space: nowrap;
+  }
+  tr:hover td { background: #f8fafc; }
+  a { color: var(--accent); text-decoration: none; font-weight: 500; }
+  a:hover { text-decoration: underline; }
+
+  .toolbar {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    align-items: center;
+    margin-bottom: 12px;
+  }
+  .filter-btn {
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 600;
+    padding: 5px 11px;
+    border-radius: 99px;
+    border: 1px solid var(--line);
+    background: #fff;
+    color: var(--muted);
+    cursor: pointer;
+  }
+  .filter-btn.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+  .search-input {
+    font-family: inherit;
+    font-size: 13px;
+    padding: 6px 11px;
+    border-radius: 8px;
+    border: 1px solid #cbd5e1;
+    min-width: 210px;
+    margin-left: auto;
+  }
+  .table-wrap { overflow-x: auto; }
+  .print-only { display: none; }
+
+  @media (max-width: 720px) {
+    .kpis { grid-template-columns: repeat(2, 1fr); }
+    .grid-2 { grid-template-columns: 1fr; }
+    .search-input { margin-left: 0; width: 100%; }
+  }
+  @media print {
+    body { background: #fff; padding: 0; font-size: 12px; }
+    .tabs, .toolbar, #screen-table-wrap { display: none !important; }
+    .panel { display: block !important; page-break-inside: avoid; }
+    .print-only { display: block !important; }
+    .hero { background: #0f172a !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; padding: 14px 18px; }
+    .card { break-inside: avoid; padding: 12px 14px; margin-bottom: 10px; }
+    th, td { padding: 5px 6px; font-size: 11px; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="hero">
+    <h1>YouTube Kanal &amp; Dil Fırsatı Analiz Sunumu</h1>
+    <p><strong>@DiasporaRoots</strong> ve <strong>@Machines_of_War</strong> — Kazanç Mantığı, Kural Uyumu ve Canlı Pazar Testi Kanıtları</p>
+    <div class="kpis">
+      <div class="kpi"><b>2 Kanal</b><span>İncelenen Ana Konsept</span></div>
+      <div class="kpi"><b>84 Kanal</b><span>API v3 + Gizli Sekme Verisi</span></div>
+      <div class="kpi"><b>18 Taze Altın</b><span>2024–2026 Otomasyon Adayı</span></div>
+      <div class="kpi"><b>DE · FR · IT</b><span>Öncelikli Dil Fırsatları</span></div>
+    </div>
+  </header>
+
+  <nav class="tabs">
+    <button class="tab-btn active" onclick="openTab('ozet', this)">📝 1. Özet Sunum</button>
+    <button class="tab-btn" onclick="openTab('karne', this)">📊 2. İki Kanalın Karnesi</button>
+    <button class="tab-btn" onclick="openTab('kanit', this)">🔎 3. 84 Kanal Kanıt Tablosu</button>
+    <button class="tab-btn" onclick="openTab('metod', this)">🧪 4. Nasıl Test Ettik?</button>
+  </nav>
+
+  <!-- TAB 1: ÖZET SUNUM -->
+  <section id="tab-ozet" class="panel active">
+    <div class="card">
+      <h2>1. @DiasporaRoots — Hangi Dillerde ve Neden Çalışır?</h2>
+      <p>Henüz birkaç haftalık olmasına rağmen <strong>2.080 aboneyle sadece 6 videoda 348 bin izlenme</strong> almış. 6 videonun 5'i <strong>12 dakikanın üzerinde</strong> (orta reklam gelirine tam uyumlu) ve anlattığı Avrupa tarihi hikâyeleri <strong>45–65+ yaş</strong> kitleye hitap ettiği için izlenme süresi ve reklam geliri yüksek. Kanal şu an <strong>sadece İngilizce</strong> yayın yapıyor.</p>
+      <ul>
+        <li><strong>Almanca (Almanya, Avusturya, İsviçre):</strong> Konseptin doğal evi. Avrupa tarihi, Stalin/Mussolini/Papa arşivlerine ilgi çok güçlü; reklam geliri çoğu zaman ABD ile yarışıyor. Gizli sekme testinde sade yerli otomasyon boşluğu net.</li>
+        <li><strong>Fransızca (Fransa, Belçika, İsviçre, Kanada):</strong> Canlı testte <strong>dil açığının en yüksek çıktığı pazar</strong>. 1–2 aylık yepyeni tarih kanalları ilk videolarından 15–50 bin bandına rahat oturuyor.</li>
+        <li><strong>İtalyanca (3. Alternatif):</strong> Mussolini/Vatikan ekseninde kendi tarihleri olduğu için tıklama avantajı yüksek ve rekabet çok düşük; ancak gelir tavanı Almanca kadar yüksek olmadığı için 3. sırada.</li>
+      </ul>
+      <div class="note-box"><strong>Kural Notu:</strong> Kanal neredeyse her başlıkta aynı kalıbı ve büyük harf vurgusunu tekrarlıyor. Uyarlarken başlık iskeletini çeşitlendirerek "tekrarlanan içerik" riskini sıfırlıyoruz.</div>
+    </div>
+
+    <div class="card">
+      <h2>2. @Machines_of_War — Hangi Dillerde ve Neden Çalışır?</h2>
+      <p>11.100 aboneyle <strong>8,23 milyon izlenme</strong> yakalamış, 3D iç kesit askeri teknoloji belgeseli kanalı. Videoları 12–13 dakika bandında. En kritik ipucu: <strong>23 dilde otomatik yapay zeka dublajı açık</strong>. Bu, yabancı ülkelerden hazır talep olduğunu ama soğuk dublaj yerine <strong>yerli kaliteli seslendirmeyle açılacak saf kanallar için büyük boşluk</strong> bulunduğunu kanıtlıyor.</p>
+      <ul>
+        <li><strong>Fransızca (En Büyük Boşluk):</strong> Fransa konumundaki aramada <em>ZSU-57-2</em> için 887 bin izlenen kısa video var ama <strong>tek bir yerli uzun belgesel yok</strong>. 8 günlük bir kanal 4 günde 56 bin, 2 aylık bir kanal ortalama 40 bin izleniyor.</li>
+        <li><strong>Almanca (En Yüksek Gelir):</strong> Tank ve mühendislik kültürü çok güçlü (5 bin aboneli düz fotoğraflı kanal <em>IS-7</em> videosunda 150 bin izlenmiş). Yerli 3D iç kesit kalitesi hâlâ boşta.</li>
+        <li><strong>Felemenkçe (Hollanda / Belçika):</strong> Yüksek alım gücü ve neredeyse sıfır yerel otomasyon rakibi.</li>
+      </ul>
+      <div class="note-box"><strong>Kural Notu:</strong> Son 15 videonun 14'ünde <code>Inside the...</code> kalıbı var. İlk 15 videoda dublaj açmadan sadece hedef dilde ve çeşitlendirilmiş başlıklarla gitmek hem algoritmayı zengin ülkeye kilitler hem para kazanma kurallarını korur.</div>
+    </div>
+
+    <div class="card">
+      <h2>3. Kısa Karar Tablosu</h2>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Öncelik</th><th>Dil / Pazar</th><th>Neden Seçildi?</th><th>Tahmini Gelir Bandı*</th></tr></thead>
+          <tbody>
+            <tr><td><span class="pill pill-green">1. Gelir Lideri</span></td><td><strong>Almanca (DE · AT · CH)</strong></td><td>Avrupa'nın en yüksek alım gücü + güçlü tarih &amp; tank kültürü + 3D kesit boşluğu</td><td>$8.50 – $14.00+</td></tr>
+            <tr><td><span class="pill pill-indigo">1. Hız Lideri</span></td><td><strong>Fransızca (FR · BE · CH · QC)</strong></td><td>En yüksek dil açlığı; bebek kanallar 15K–56K izleniyor, yerli 3D rakip sıfıra yakın</td><td>$6.00 – $9.50</td></tr>
+            <tr><td><span class="pill pill-amber">2. Alternatif</span></td><td><strong>Felemenkçe &amp; İtalyanca</strong></td><td>Düşük rekabet, yüksek yerel tarih ilgisi (İsviçre-Ticino &amp; Belçika bonusu)</td><td>$5.50 – $10.50</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="muted" style="margin-top:6px">*YouTube Studio erişimi olmadan kesin RPM görülmez; bu aralıklar ülke reklam piyasası ve 12+ dk belgesel modellemesine dayanır.</p>
+    </div>
+  </section>
+
+  <!-- TAB 2: KARNE -->
+  <section id="tab-karne" class="panel">
+    <div class="grid-2">
+      <div class="card">
+        <h2>📌 @DiasporaRoots <span class="pill pill-green">42.3x Max VSR</span></h2>
+        <table>
+          <tbody>
+            <tr><th>Kuruluş</th><td>2026-11-25 (Çok taze)</td></tr>
+            <tr><th>Abone / Video</th><td>2.080 abone · 6 video</td></tr>
+            <tr><th>Toplam İzlenme</th><td>348.276 (Ort. ~58.000/video)</td></tr>
+            <tr><th>12+ Dk Mid-Roll</th><td>✅ 5 / 6 video 12+ dakika</td></tr>
+            <tr><th>Dil / Dublaj</th><td>Sadece İngilizce (1 dil)</td></tr>
+            <tr><th>Politika / Risk</th><td>⚠️ Tekrar eden başlık + ALL-CAPS</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="card">
+        <h2>📌 @Machines_of_War <span class="pill pill-indigo">41.4x Max VSR</span></h2>
+        <table>
+          <tbody>
+            <tr><th>Kuruluş</th><td>2023-03-04</td></tr>
+            <tr><th>Abone / Video</th><td>11.100 abone · 3D Askeri Kesit</td></tr>
+            <tr><th>Toplam İzlenme</th><td>8.230.000+</td></tr>
+            <tr><th>12+ Dk Mid-Roll</th><td>✅ Ana hitler 12–13 dakika</td></tr>
+            <tr><th>Dil / Dublaj</th><td>23 dilde oto-dublaj (RPM sulanması)</td></tr>
+            <tr><th>Politika / Risk</th><td>⚠️ 14/15 video "Inside the..." kalıbı</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 3: 85 KANAL KANIT TABLOSU -->
+  <section id="tab-kanit" class="panel">
+    <div class="card">
+      <h2>🔎 Ayıklanan 84 Kanalın Doğrulanmış Kanıt Listesi</h2>
+      <p class="muted" style="margin-bottom:10px">YouTube Data API v3 + Gizli Sekme (DE &amp; FR) taraması. Büyük TV/haber kanalları (🏛️ 43 adet) otomasyon adaylarından (🤖) net şekilde ayrıldı.</p>
+
+      <div class="toolbar">
+        <button class="filter-btn active" onclick="setFilter('all', this)">Tümü (84)</button>
+        <button class="filter-btn" onclick="setFilter('auto_gold', this)">🤖 Taze Otomasyon (18)</button>
+        <button class="filter-btn" onclick="setFilter('FR', this)">🇫🇷 Fransızca Testi (16)</button>
+        <button class="filter-btn" onclick="setFilter('DACH', this)">🇩🇪 DACH / Almanca</button>
+        <button class="filter-btn" onclick="setFilter('corp', this)">🏛️ TV / Dev (43)</button>
+        <input type="text" id="searchBox" class="search-input" placeholder="Kanal veya ülke ara..." oninput="renderTable()">
+      </div>
+
+      <div id="screen-table-wrap" class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Sınıf</th>
+              <th>Kanal</th>
+              <th>Ülke</th>
+              <th>Kuruluş</th>
+              <th>Abone</th>
+              <th>Ort. İzlenme</th>
+              <th>VSR</th>
+            </tr>
+          </thead>
+          <tbody id="chBody"></tbody>
+        </table>
+      </div>
+
+      <div class="print-only">
+        <p class="muted" style="margin-bottom:6px"><em>PDF özeti için en yüksek VSR'lı ilk 14 otomasyon kanalı gösterilmektedir (84 kanalın tamamı interaktif HTML/web linkindedir):</em></p>
+        <table>
+          <thead><tr><th>Sınıf</th><th>Kanal</th><th>Ülke</th><th>Kuruluş</th><th>Abone</th><th>Ort. İzlenme</th><th>VSR</th></tr></thead>
+          <tbody><tr><td>🤖 Taze Otomasyon</td><td><strong>Сделано для Победы</strong><br><span class='muted'>@сделанодляпобеды</span></td><td>-</td><td>2026-12-03</td><td>74</td><td>45,079</td><td><strong>609.18x</strong></td></tr>
+<tr><td>🤖 Taze Otomasyon</td><td><strong>Oriflamme Militaire</strong><br><span class='muted'>Oriflamme-Militaire</span></td><td>-</td><td>2026-12-01</td><td>138</td><td>13,267</td><td><strong>96.14x</strong></td></tr>
+<tr><td>🤖 Taze Otomasyon</td><td><strong>La Lanterne du Temps</strong><br><span class='muted'>LanterneduTemps</span></td><td>-</td><td>2026-11-12</td><td>25</td><td>1,829</td><td><strong>73.16x</strong></td></tr>
+<tr><td>🤖 Taze Otomasyon</td><td><strong>Сделано в Союзе</strong><br><span class='muted'>@сделановсоюзе2</span></td><td>KZ</td><td>2026-11-05</td><td>802</td><td>49,956</td><td><strong>62.29x</strong></td></tr>
+<tr><td>🤖 Taze Otomasyon</td><td><strong>Panzeringenieure</strong><br><span class='muted'>@panzeringenieure1</span></td><td>VN</td><td>2026-11-03</td><td>583</td><td>19,762</td><td><strong>33.9x</strong></td></tr>
+<tr><td>🤖 Taze Otomasyon</td><td><strong>L'Art du Commandement</strong><br><span class='muted'>LArtduCommandement</span></td><td>BR</td><td>2026-10-10</td><td>2,520</td><td>40,673</td><td><strong>16.14x</strong></td></tr>
+<tr><td>🤖 Taze Otomasyon</td><td><strong>Battlefields Reborn</strong><br><span class='muted'>@battlefieldsreborn</span></td><td>US</td><td>2026-11-19</td><td>307</td><td>3,439</td><td><strong>11.2x</strong></td></tr>
+<tr><td>🤖 Taze Otomasyon</td><td><strong>Оружейный атлас</strong><br><span class='muted'>@оружеиныи_атлас</span></td><td>US</td><td>2025-11-06</td><td>7,510</td><td>44,096</td><td><strong>5.87x</strong></td></tr>
+<tr><td>🤖 Taze Otomasyon</td><td><strong>Info Militaire</strong><br><span class='muted'>InfoMilitaire</span></td><td>-</td><td>2026-10-10</td><td>693</td><td>3,619</td><td><strong>5.22x</strong></td></tr>
+<tr><td>🤖 Taze Otomasyon</td><td><strong>Two Brain Cells</strong><br><span class='muted'>@realtwobraincells</span></td><td>US</td><td>2025-04-25</td><td>52,900</td><td>194,030</td><td><strong>3.67x</strong></td></tr>
+<tr><td>🤖 Taze Otomasyon</td><td><strong>Артефакт Истории</strong><br><span class='muted'>@ehoistori</span></td><td>-</td><td>2024-09-06</td><td>28,200</td><td>92,177</td><td><strong>3.27x</strong></td></tr>
+<tr><td>🤖 Taze Otomasyon</td><td><strong>WW2 Flavin</strong><br><span class='muted'>@flavinww2</span></td><td>BR</td><td>2026-03-08</td><td>10,600</td><td>33,087</td><td><strong>3.12x</strong></td></tr>
+<tr><td>🤖 Taze Otomasyon</td><td><strong>MécaOmbre</strong><br><span class='muted'>MécaOmbre</span></td><td>FR</td><td>2026-01-16</td><td>1,550</td><td>4,057</td><td><strong>2.62x</strong></td></tr>
+<tr><td>🤖 Taze Otomasyon</td><td><strong>Thema Documentaires</strong><br><span class='muted'>ThemaDocumentaires</span></td><td>FR</td><td>2025-06-27</td><td>20,700</td><td>39,546</td><td><strong>1.91x</strong></td></tr></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 4: METODOLOJİ -->
+  <section id="tab-metod" class="panel">
+    <div class="card">
+      <h2>🧪 Testleri Nasıl Yaptık? (4 Adımda Şeffaf Metodoloji)</h2>
+      <ul>
+        <li><strong>1. Kanal Karnesi (YouTube Data API v3 + Ses İzi Kontrolü):</strong> İki kanalın kuruluş tarihi, abone/izlenme oranı, 12+ dk video süreleri ve dublaj dilleri doğrudan YouTube'un resmi verisinden çekildi.</li>
+        <li><strong>2. Gerçek Ülke Gizli Sekme Testi (Konum + Dil Kilidi):</strong> Kendi izleme geçmişimizin sonuçları bozmaması için gizli sekmede YouTube konumu <em>Almanya/Almanca</em> ve <em>Fransa/Fransızca</em> yapılarak en çok izlenen konular yerli dilde aratıldı.</li>
+        <li><strong>3. 84 Kanalın Toplu Ayıklanması:</strong> Aramalarda ve önerilerde çıkan tüm kanallar toplu tarandı; ZDF, Arte, Spiegel, müze gibi kurumsal devler elenip yalnızca son 1–2 yılda açılan yüzsüz otomasyon kanallarının performansı ölçüldü.</li>
+        <li><strong>4. Kural &amp; Dürüst Gelir Sınırı:</strong> 12+ dk orta reklam kuralı, 45–65+ yaş kitle süresi ve tekrar eden başlık riski denetlendi. Studio paneli bizde olmadığı için kesin RPM yerine ülke reklam piyasası projeksiyonu kullanıldı.</li>
+      </ul>
+    </div>
+  </section>
+</div>
+
+<script>
+const CHANNELS = [{"title": "Сделано для Победы", "handle": "@сделанодляпобеды", "url": "https://www.youtube.com/channel/UCukeus9kkGQFmec4tPFn0rQ", "country": "-", "published": "2026-12-03", "subs": 74, "views": 90158, "vids": 2, "avg_v": 45079, "vsr": 609.18, "pool": "DACH_MIX", "cat": "auto_gold", "badge": "🤖 Taze Otomasyon"}, {"title": "Oriflamme Militaire", "handle": "Oriflamme-Militaire", "url": "https://www.youtube.com/@Oriflamme-Militaire", "country": "-", "published": "2026-12-01", "subs": 138, "views": 92874, "vids": 7, "avg_v": 13267, "vsr": 96.14, "pool": "FR", "cat": "auto_gold", "badge": "🤖 Taze Otomasyon"}, {"title": "La Lanterne du Temps", "handle": "LanterneduTemps", "url": "https://www.youtube.com/@LanterneduTemps", "country": "-", "published": "2026-11-12", "subs": 25, "views": 10978, "vids": 6, "avg_v": 1829, "vsr": 73.16, "pool": "FR", "cat": "auto_gold", "badge": "🤖 Taze Otomasyon"}, {"title": "Сделано в Союзе", "handle": "@сделановсоюзе2", "url": "https://www.youtube.com/channel/UCSO6uWir_l1FodmrHkSh63A", "country": "KZ", "published": "2026-11-05", "subs": 802, "views": 699395, "vids": 14, "avg_v": 49956, "vsr": 62.29, "pool": "DACH_MIX", "cat": "auto_gold", "badge": "🤖 Taze Otomasyon"}, {"title": "Panzeringenieure", "handle": "@panzeringenieure1", "url": "https://www.youtube.com/@Panzeringenieure1", "country": "VN", "published": "2026-11-03", "subs": 583, "views": 256912, "vids": 13, "avg_v": 19762, "vsr": 33.9, "pool": "DACH_MIX", "cat": "auto_gold", "badge": "🤖 Taze Otomasyon"}, {"title": "L'Art du Commandement", "handle": "LArtduCommandement", "url": "https://www.youtube.com/@LArtduCommandement", "country": "BR", "published": "2026-10-10", "subs": 2520, "views": 772796, "vids": 19, "avg_v": 40673, "vsr": 16.14, "pool": "FR", "cat": "auto_gold", "badge": "🤖 Taze Otomasyon"}, {"title": "Battlefields Reborn", "handle": "@battlefieldsreborn", "url": "https://www.youtube.com/@BattlefieldsReborn", "country": "US", "published": "2026-11-19", "subs": 307, "views": 30958, "vids": 9, "avg_v": 3439, "vsr": 11.2, "pool": "DACH_MIX", "cat": "auto_gold", "badge": "🤖 Taze Otomasyon"}, {"title": "Оружейный атлас", "handle": "@оружеиныи_атлас", "url": "https://www.youtube.com/@%D0%9E%D1%80%D1%83%D0%B6%D0%B5%D0%B9%D0%BD%D1%8B%D0%B9_%D0%B0%D1%82%D0%BB%D0%B0%D1%81", "country": "US", "published": "2025-11-06", "subs": 7510, "views": 3086737, "vids": 70, "avg_v": 44096, "vsr": 5.87, "pool": "DACH_MIX", "cat": "auto_gold", "badge": "🤖 Taze Otomasyon"}, {"title": "Info Militaire", "handle": "InfoMilitaire", "url": "https://www.youtube.com/@InfoMilitaire", "country": "-", "published": "2026-10-10", "subs": 693, "views": 148411, "vids": 41, "avg_v": 3619, "vsr": 5.22, "pool": "FR", "cat": "auto_gold", "badge": "🤖 Taze Otomasyon"}, {"title": "Two Brain Cells", "handle": "@realtwobraincells", "url": "https://www.youtube.com/@realTwoBrainCells", "country": "US", "published": "2025-04-25", "subs": 52900, "views": 15134390, "vids": 78, "avg_v": 194030, "vsr": 3.67, "pool": "DACH_MIX", "cat": "auto_gold", "badge": "🤖 Taze Otomasyon"}, {"title": "Артефакт Истории", "handle": "@ehoistori", "url": "https://www.youtube.com/@Ehoistori", "country": "-", "published": "2024-09-06", "subs": 28200, "views": 12997020, "vids": 141, "avg_v": 92177, "vsr": 3.27, "pool": "DACH_MIX", "cat": "auto_gold", "badge": "🤖 Taze Otomasyon"}, {"title": "WW2 Flavin", "handle": "@flavinww2", "url": "https://www.youtube.com/@Flavinww2", "country": "BR", "published": "2026-03-08", "subs": 10600, "views": 5790302, "vids": 175, "avg_v": 33087, "vsr": 3.12, "pool": "DACH_MIX", "cat": "auto_gold", "badge": "🤖 Taze Otomasyon"}, {"title": "MécaOmbre", "handle": "MécaOmbre", "url": "https://www.youtube.com/@MécaOmbre", "country": "FR", "published": "2026-01-16", "subs": 1550, "views": 259700, "vids": 64, "avg_v": 4057, "vsr": 2.62, "pool": "FR", "cat": "auto_gold", "badge": "🤖 Taze Otomasyon"}, {"title": "Thema Documentaires", "handle": "ThemaDocumentaires", "url": "https://www.youtube.com/@ThemaDocumentaires", "country": "FR", "published": "2025-06-27", "subs": 20700, "views": 3954695, "vids": 100, "avg_v": 39546, "vsr": 1.91, "pool": "FR", "cat": "auto_gold", "badge": "🤖 Taze Otomasyon"}, {"title": "Mémoire Militaire", "handle": "MémoireMilitaire", "url": "https://www.youtube.com/@MémoireMilitaire", "country": "FR", "published": "2025-07-26", "subs": 8380, "views": 2029288, "vids": 137, "avg_v": 14812, "vsr": 1.77, "pool": "FR", "cat": "auto_gold", "badge": "🤖 Taze Otomasyon"}, {"title": "LaGloireFrancaise", "handle": "LaGloireFrancaise", "url": "https://www.youtube.com/@LaGloireFrancaise", "country": "FR", "published": "2025-12-13", "subs": 11700, "views": 2101027, "vids": 103, "avg_v": 20398, "vsr": 1.74, "pool": "FR", "cat": "auto_gold", "badge": "🤖 Taze Otomasyon"}, {"title": "L’Énigme Militaire", "handle": "LÉnigmeMilitaire", "url": "https://www.youtube.com/@LÉnigmeMilitaire", "country": "-", "published": "2025-10-27", "subs": 10900, "views": 917482, "vids": 110, "avg_v": 8340, "vsr": 0.77, "pool": "FR", "cat": "auto_gold", "badge": "🤖 Taze Otomasyon"}, {"title": "Hasagen", "handle": "@hasagen", "url": "https://www.youtube.com/@hasagen", "country": "TR", "published": "2024-05-19", "subs": 93000, "views": 24613808, "vids": 384, "avg_v": 64098, "vsr": 0.69, "pool": "DACH_MIX", "cat": "auto_gold", "badge": "🤖 Taze Otomasyon"}, {"title": "Treadnik", "handle": "@treadnik", "url": "https://www.youtube.com/@treadnik", "country": "US", "published": "2013-07-26", "subs": 1830, "views": 2099423, "vids": 8, "avg_v": 262427, "vsr": 143.4, "pool": "DACH_MIX", "cat": "auto", "badge": "🤖 Otomasyon"}, {"title": "Невидимая Инженерия", "handle": "@невидимая_инженерия", "url": "https://www.youtube.com/@%D0%BD%D0%B5%D0%B2%D0%B8%D0%B4%D0%B8%D0%BC%D0%B0%D1%8F_%D0%B8%D0%BD%D0%B6%D0%B5%D0%BD%D0%B5%D1%80%D0%B8%D1%8F", "country": "-", "published": "2006-08-29", "subs": 20500, "views": 8101282, "vids": 46, "avg_v": 176114, "vsr": 8.59, "pool": "DACH_MIX", "cat": "auto", "badge": "🤖 Otomasyon"}, {"title": "GEOTA WOTREPLAYS HD", "handle": "@geotawotreplayshd", "url": "https://www.youtube.com/@GEOTAWOTREPLAYSHD", "country": "US", "published": "2016-10-08", "subs": 4330, "views": 2015124, "vids": 78, "avg_v": 25834, "vsr": 5.97, "pool": "DACH_MIX", "cat": "auto", "badge": "🤖 Otomasyon"}, {"title": "Blue Paw Print", "handle": "@bluepawprint", "url": "https://www.youtube.com/@BluePawPrint", "country": "US", "published": "2023-10-23", "subs": 757000, "views": 165779408, "vids": 40, "avg_v": 4144485, "vsr": 5.47, "pool": "DACH_MIX", "cat": "corp", "badge": "🏛️ Büyük Kanal"}, {"title": "Der PanzerGrenadier FR", "handle": "DerPanzerGrenadierFR", "url": "https://www.youtube.com/@DerPanzerGrenadierFR", "country": "-", "published": "2022-09-18", "subs": 1340, "views": 203643, "vids": 28, "avg_v": 7272, "vsr": 5.43, "pool": "FR", "cat": "auto", "badge": "🤖 Otomasyon"}, {"title": "RV-19", "handle": "@rv-19", "url": "https://www.youtube.com/@RV-19", "country": "FR", "published": "2008-11-12", "subs": 174000, "views": 31503793, "vids": 44, "avg_v": 715995, "vsr": 4.11, "pool": "DACH_MIX", "cat": "corp", "badge": "🏛️ Büyük Kanal"}, {"title": "ФАКТОСМАГОРИЯ", "handle": "@faktosmagoria", "url": "https://www.youtube.com/@FAKTOSMAGORIA", "country": "AE", "published": "2016-09-15", "subs": 7780, "views": 4367082, "vids": 138, "avg_v": 31645, "vsr": 4.07, "pool": "DACH_MIX", "cat": "auto", "badge": "🤖 Otomasyon"}, {"title": "Historically", "handle": "@heyhistorically", "url": "https://www.youtube.com/@HeyHistorically", "country": "NL", "published": "2023-03-08", "subs": 1690000, "views": 522320764, "vids": 86, "avg_v": 6073497, "vsr": 3.59, "pool": "DACH_MIX", "cat": "corp", "badge": "🏛️ Büyük Kanal"}, {"title": "Vodar", "handle": "@vodar_fiz", "url": "https://www.youtube.com/@Vodar_fiz", "country": "-", "published": "2015-02-25", "subs": 102000, "views": 32563967, "vids": 100, "avg_v": 325639, "vsr": 3.19, "pool": "DACH_MIX", "cat": "auto", "badge": "🤖 Otomasyon"}, {"title": "The Flying Bulls", "handle": "@theflyingbulls", "url": "https://www.youtube.com/@TheFlyingBulls", "country": "AT", "published": "2009-05-18", "subs": 36700, "views": 5084994, "vids": 49, "avg_v": 103775, "vsr": 2.83, "pool": "DACH_MIX", "cat": "corp", "badge": "🏛️ TV / Dev"}, {"title": "TariHistoric", "handle": "@tarihistoric", "url": "https://www.youtube.com/@tarihistoric", "country": "TR", "published": "2020-12-13", "subs": 9870, "views": 4002588, "vids": 147, "avg_v": 27228, "vsr": 2.76, "pool": "DACH_MIX", "cat": "auto", "badge": "🤖 Otomasyon"}, {"title": "vince", "handle": "@vince_euro", "url": "https://www.youtube.com/@vince_euro", "country": "DE", "published": "2022-08-14", "subs": 333000, "views": 33226440, "vids": 38, "avg_v": 874380, "vsr": 2.63, "pool": "DACH_MIX", "cat": "corp", "badge": "🏛️ Büyük Kanal"}, {"title": "German POWs WW2", "handle": "@germanpowsww2", "url": "https://www.youtube.com/channel/UC8E8Da0MJTLI8o79ziYxLvQ", "country": "US", "published": "2016-06-07", "subs": 5910, "views": 1478186, "vids": 109, "avg_v": 13561, "vsr": 2.29, "pool": "DACH_MIX", "cat": "auto", "badge": "🤖 Otomasyon"}, {"title": "AmazingViz", "handle": "@amazingviz", "url": "https://www.youtube.com/@AmazingViz", "country": "SG", "published": "2013-08-15", "subs": 447000, "views": 135228615, "vids": 150, "avg_v": 901524, "vsr": 2.02, "pool": "DACH_MIX", "cat": "corp", "badge": "🏛️ TV / Dev"}, {"title": "Animagraffs", "handle": "@animagraffs", "url": "https://www.youtube.com/@animagraffs", "country": "US", "published": "2016-05-09", "subs": 1950000, "views": 186858290, "vids": 48, "avg_v": 3892881, "vsr": 2.0, "pool": "DACH_MIX", "cat": "corp", "badge": "🏛️ TV / Dev"}, {"title": "Waffenchronik", "handle": "@waffenchronik", "url": "https://www.youtube.com/@waffenchronik", "country": "-", "published": "2017-06-13", "subs": 2440, "views": 752278, "vids": 157, "avg_v": 4791, "vsr": 1.96, "pool": "DACH_MIX", "cat": "auto", "badge": "🤖 Otomasyon"}, {"title": "WW2 - Canadian Legacy - WW1", "handle": "@ww2canadianlegacy", "url": "https://www.youtube.com/channel/UCWHpOFBGhTuFcvNssH7Qprw", "country": "US", "published": "2015-10-18", "subs": 3170, "views": 86262, "vids": 14, "avg_v": 6161, "vsr": 1.94, "pool": "DACH_MIX", "cat": "auto", "badge": "🤖 Otomasyon"}, {"title": "Документальный Сборник Фактов", "handle": "@документальныисборник-н3м", "url": "https://www.youtube.com/@%D0%94%D0%BE%D0%BA%D1%83%D0%BC%D0%B5%D0%BD%D1%82%D0%B0%D0%BB%D1%8C%D0%BD%D1%8B%D0%B9%D0%A1%D0%B1%D0%BE%D1%80%D0%BD%D0%B8%D0%BA-%D0%BD3%D0%BC", "country": "-", "published": "2016-06-14", "subs": 65300, "views": 23321576, "vids": 187, "avg_v": 124714, "vsr": 1.91, "pool": "DACH_MIX", "cat": "auto", "badge": "🤖 Otomasyon"}, {"title": "The Blueprint Vault", "handle": "@theblueprintvault_ww2", "url": "https://www.youtube.com/channel/UCzOAb60KoN5_s1pnxqJSfdw", "country": "US", "published": "2023-10-05", "subs": 31600, "views": 7105955, "vids": 123, "avg_v": 57771, "vsr": 1.83, "pool": "DACH_MIX", "cat": "corp", "badge": "🏛️ TV / Dev"}, {"title": "WW2 Savage", "handle": "@ww2savage", "url": "https://www.youtube.com/channel/UCu9Gn2OCSL0ckuCvQMXjlkA", "country": "US", "published": "2017-01-12", "subs": 25000, "views": 3011243, "vids": 75, "avg_v": 40149, "vsr": 1.61, "pool": "DACH_MIX", "cat": "auto", "badge": "🤖 Otomasyon"}, {"title": "Unauthorized History of the Pacific War Podcast", "handle": "@unauthorizedhistorypacificwar", "url": "https://www.youtube.com/@UnauthorizedHistoryPacificWar", "country": "US", "published": "2022-07-20", "subs": 70900, "views": 30108235, "vids": 267, "avg_v": 112764, "vsr": 1.59, "pool": "DACH_MIX", "cat": "auto", "badge": "🤖 Otomasyon"}, {"title": "TechnikLegenden", "handle": "@techniklegenden", "url": "https://www.youtube.com/@TechnikLegenden", "country": "-", "published": "2023-05-22", "subs": 5690, "views": 2005653, "vids": 227, "avg_v": 8835, "vsr": 1.55, "pool": "DACH_MIX", "cat": "auto", "badge": "🤖 Otomasyon"}, {"title": "Des Histoires Inconnues au Bataillon", "handle": "Hist_Inconnues_au_Bataillon", "url": "https://www.youtube.com/@Hist_Inconnues_au_Bataillon", "country": "FR", "published": "2023-06-12", "subs": 4620, "views": 400493, "vids": 56, "avg_v": 7151, "vsr": 1.55, "pool": "FR", "cat": "auto", "badge": "🤖 Otomasyon"}, {"title": "Military Machine Fr", "handle": "MilitaryMachineFr", "url": "https://www.youtube.com/@MilitaryMachineFr", "country": "FR", "published": "2016-06-12", "subs": 303000, "views": 142977324, "vids": 369, "avg_v": 387472, "vsr": 1.28, "pool": "FR", "cat": "corp", "badge": "🏛️ TV / Dev"}, {"title": "Histoires De Guerre TV", "handle": "HistoiresDeGuerreTV", "url": "https://www.youtube.com/@HistoiresDeGuerreTV", "country": "FR", "published": "2025-05-08", "subs": 9390, "views": 6901251, "vids": 574, "avg_v": 12023, "vsr": 1.28, "pool": "FR", "cat": "corp", "badge": "🏛️ TV / Dev"}, {"title": "World History DE", "handle": "@worldhistoryvideosde", "url": "https://www.youtube.com/@WorldHistoryVideosDE", "country": "DE", "published": "2023-08-20", "subs": 87600, "views": 54255650, "vids": 502, "avg_v": 108078, "vsr": 1.23, "pool": "DACH_MIX", "cat": "auto", "badge": "🤖 Otomasyon"}, {"title": "VEXR", "handle": "@vexrmedia", "url": "https://www.youtube.com/@vexrmedia", "country": "CA", "published": "2022-06-12", "subs": 3940000, "views": 5625120947, "vids": 1316, "avg_v": 4274408, "vsr": 1.08, "pool": "DACH_MIX", "cat": "corp", "badge": "🏛️ Büyük Kanal"}, {"title": "Many Miles Away", "handle": "@many_miles_away", "url": "https://www.youtube.com/@Many_Miles_Away", "country": "US", "published": "2009-06-01", "subs": 47000, "views": 14354023, "vids": 287, "avg_v": 50014, "vsr": 1.06, "pool": "DACH_MIX", "cat": "auto", "badge": "🤖 Otomasyon"}, {"title": "KUNST DES KRIEGES", "handle": "@kunstdeskrieges3308", "url": "https://www.youtube.com/@kunstdeskrieges3308", "country": "TR", "published": "2022-12-25", "subs": 6420, "views": 2023617, "vids": 318, "avg_v": 6363, "vsr": 0.99, "pool": "DACH_MIX", "cat": "auto", "badge": "🤖 Otomasyon"}, {"title": "Gravity", "handle": "@gravityuz", "url": "https://www.youtube.com/@gravityuz", "country": "US", "published": "2022-02-18", "subs": 1370000, "views": 490896195, "vids": 381, "avg_v": 1288441, "vsr": 0.94, "pool": "DACH_MIX", "cat": "corp", "badge": "🏛️ Büyük Kanal"}, {"title": "Der Kommandant Français", "handle": "DerKommandantFrance", "url": "https://www.youtube.com/@DerKommandantFrance", "country": "FR", "published": "2024-05-17", "subs": 37100, "views": 13871990, "vids": 403, "avg_v": 34421, "vsr": 0.93, "pool": "FR", "cat": "corp", "badge": "🏛️ TV / Dev"}, {"title": "Mitsi Studio", "handle": "@mitsistudio", "url": "https://www.youtube.com/@mitsistudio", "country": "NL", "published": "2020-01-15", "subs": 1280000, "views": 228915941, "vids": 206, "avg_v": 1111242, "vsr": 0.87, "pool": "DACH_MIX", "cat": "corp", "badge": "🏛️ TV / Dev"}, {"title": "The Operations Room", "handle": "@theoperationsroom", "url": "https://www.youtube.com/@TheOperationsRoom", "country": "GB", "published": "2019-04-17", "subs": 1450000, "views": 264720096, "vids": 214, "avg_v": 1237009, "vsr": 0.85, "pool": "DACH_MIX", "cat": "corp", "badge": "🏛️ TV / Dev"}, {"title": "James May’s Planet Gin", "handle": "@jamesmaydrinks", "url": "https://www.youtube.com/@JamesMayDrinks", "country": "GB", "published": "2024-04-09", "subs": 1030000, "views": 159634048, "vids": 187, "avg_v": 853658, "vsr": 0.83, "pool": "DACH_MIX", "cat": "corp", "badge": "🏛️ TV / Dev"}, {"title": "Yarnhub", "handle": "@yarnhub", "url": "https://www.youtube.com/@Yarnhub", "country": "US", "published": "2019-06-17", "subs": 3480000, "views": 1023755571, "vids": 376, "avg_v": 2722754, "vsr": 0.78, "pool": "DACH_MIX", "cat": "corp", "badge": "🏛️ TV / Dev"}, {"title": "AlphonsineVintage", "handle": "AlphonsineVintage", "url": "https://www.youtube.com/@AlphonsineVintage", "country": "FR", "published": "2020-04-02", "subs": 145000, "views": 48438023, "vids": 433, "avg_v": 111866, "vsr": 0.77, "pool": "FR", "cat": "auto", "badge": "🤖 Otomasyon"}, {"title": "Dinge Erklärt – Kurzgesagt", "handle": "@kurzgesagtde", "url": "https://www.youtube.com/@KurzgesagtDE", "country": "DE", "published": "2014-01-16", "subs": 2710000, "views": 394846444, "vids": 197, "avg_v": 2004296, "vsr": 0.74, "pool": "DACH_MIX", "cat": "corp", "badge": "🏛️ TV / Dev"}, {"title": "Hearts Of Iron IV", "handle": "@heartsofironofficial", "url": "https://www.youtube.com/@HeartsOfIronOfficial", "country": "SE", "published": "2023-03-13", "subs": 174000, "views": 85998111, "vids": 723, "avg_v": 118946, "vsr": 0.68, "pool": "DACH_MIX", "cat": "corp", "badge": "🏛️ Büyük Kanal"}, {"title": "The Australian Armour & Artillery Museum", "handle": "@ausarmour", "url": "https://www.youtube.com/@ausarmour", "country": "AU", "published": "2016-10-25", "subs": 348000, "views": 125006231, "vids": 571, "avg_v": 218925, "vsr": 0.63, "pool": "DACH_MIX", "cat": "corp", "badge": "🏛️ TV / Dev"}, {"title": "Spookston", "handle": "@spookston", "url": "https://www.youtube.com/@Spookston", "country": "US", "published": "2012-06-12", "subs": 691000, "views": 505374642, "vids": 1248, "avg_v": 404947, "vsr": 0.59, "pool": "DACH_MIX", "cat": "corp", "badge": "🏛️ TV / Dev"}, {"title": "Zenturion7", "handle": "@zenturion7", "url": "https://www.youtube.com/@Zenturion7", "country": "-", "published": "2012-11-25", "subs": 495000, "views": 912988720, "vids": 3419, "avg_v": 267033, "vsr": 0.54, "pool": "DACH_MIX", "cat": "corp", "badge": "🏛️ TV / Dev"}, {"title": "Simplicissimus", "handle": "@simplicissimus", "url": "https://www.youtube.com/@Simplicissimus", "country": "DE", "published": "2015-04-12", "subs": 2620000, "views": 696489456, "vids": 530, "avg_v": 1314131, "vsr": 0.5, "pool": "DACH_MIX", "cat": "corp", "badge": "🏛️ TV / Dev"}, {"title": "Terra X History", "handle": "@terraxhistory", "url": "https://www.youtube.com/@TerraXHistory", "country": "DE", "published": "2016-10-15", "subs": 1440000, "views": 617434439, "vids": 907, "avg_v": 680743, "vsr": 0.47, "pool": "DACH_MIX", "cat": "corp", "badge": "🏛️ TV / Dev"}, {"title": "WW2 Chronicles", "handle": "@ww2_chronicles_ww2", "url": "https://www.youtube.com/channel/UCDXjUqHlPm9PH7O1KoydAVw", "country": "US", "published": "2016-03-08", "subs": 32200, "views": 4125173, "vids": 279, "avg_v": 14785, "vsr": 0.46, "pool": "DACH_MIX", "cat": "auto", "badge": "🤖 Otomasyon"}, {"title": "Tank Encyclopedia", "handle": "@tanksencyclopediayt", "url": "https://www.youtube.com/@TanksEncyclopediaYT", "country": "RO", "published": "2013-06-25", "subs": 119000, "views": 23540615, "vids": 442, "avg_v": 53259, "vsr": 0.45, "pool": "DACH_MIX", "cat": "auto", "badge": "🤖 Otomasyon"}, {"title": "Malzi", "handle": "@malzi", "url": "https://www.youtube.com/@Malzi", "country": "-", "published": "2013-11-18", "subs": 386000, "views": 337028049, "vids": 1982, "avg_v": 170044, "vsr": 0.44, "pool": "DACH_MIX", "cat": "corp", "badge": "🏛️ TV / Dev"}, {"title": "Военные Сводки", "handle": "@militarysummary_ru", "url": "https://www.youtube.com/@militarySummary_ru", "country": "BY", "published": "2023-08-13", "subs": 679000, "views": 392943144, "vids": 1383, "avg_v": 284123, "vsr": 0.42, "pool": "DACH_MIX", "cat": "corp", "badge": "🏛️ Büyük Kanal"}, {"title": "World of Tanks DE", "handle": "@worldoftanksde", "url": "https://www.youtube.com/@WorldofTanksDE", "country": "DE", "published": "2017-10-31", "subs": 68000, "views": 22723921, "vids": 814, "avg_v": 27916, "vsr": 0.41, "pool": "DACH_MIX", "cat": "corp", "badge": "🏛️ TV / Dev"}, {"title": "Veritasium", "handle": "@veritasium", "url": "https://www.youtube.com/@veritasium", "country": "US", "published": "2010-07-21", "subs": 21500000, "views": 4820875065, "vids": 559, "avg_v": 8624105, "vsr": 0.4, "pool": "DACH_MIX", "cat": "corp", "badge": "🏛️ TV / Dev"}, {"title": "The Tank Museum", "handle": "@thetankmuseum", "url": "https://www.youtube.com/@thetankmuseum", "country": "GB", "published": "2009-04-03", "subs": 1420000, "views": 572070290, "vids": 1054, "avg_v": 542761, "vsr": 0.38, "pool": "DACH_MIX", "cat": "corp", "badge": "🏛️ TV / Dev"}, {"title": "House of History", "handle": "@hoh", "url": "https://www.youtube.com/@HoH", "country": "NL", "published": "2018-01-04", "subs": 366000, "views": 77654980, "vids": 581, "avg_v": 133657, "vsr": 0.37, "pool": "DACH_MIX", "cat": "corp", "badge": "🏛️ TV / Dev"}, {"title": "Epic History", "handle": "@epichistorytv", "url": "https://www.youtube.com/@EpichistoryTv", "country": "GB", "published": "2015-03-10", "subs": 3230000, "views": 465230261, "vids": 401, "avg_v": 1160175, "vsr": 0.36, "pool": "DACH_MIX", "cat": "corp", "badge": "🏛️ TV / Dev"}, {"title": "Drachinifel", "handle": "@drachinifel", "url": "https://www.youtube.com/@Drachinifel", "country": "GB", "published": "2009-07-07", "subs": 601000, "views": 336667923, "vids": 1729, "avg_v": 194718, "vsr": 0.32, "pool": "DACH_MIX", "cat": "corp", "badge": "🏛️ TV / Dev"}, {"title": "Chroniques du Blindage", "handle": "LesChroniquesduBlindage", "url": "https://www.youtube.com/@LesChroniquesduBlindage", "country": "FR", "published": "2013-04-03", "subs": 18200, "views": 3975756, "vids": 726, "avg_v": 5476, "vsr": 0.3, "pool": "FR", "cat": "auto", "badge": "🤖 Otomasyon"}, {"title": "QuickyBaby", "handle": "@quickybabytv", "url": "https://www.youtube.com/@QuickyBabyTV", "country": "GB", "published": "2013-02-10", "subs": 679000, "views": 549478234, "vids": 2792, "avg_v": 196804, "vsr": 0.29, "pool": "DACH_MIX", "cat": "corp", "badge": "🏛️ TV / Dev"}, {"title": "Matsimus", "handle": "@_matsimus_", "url": "https://www.youtube.com/@_Matsimus_", "country": "CA", "published": "2015-01-07", "subs": 451000, "views": 144964338, "vids": 1185, "avg_v": 122332, "vsr": 0.27, "pool": "DACH_MIX", "cat": "corp", "badge": "🏛️ TV / Dev"}, {"title": "History Hit", "handle": "@historyhit", "url": "https://www.youtube.com/@HistoryHit", "country": "GB", "published": "2008-07-04", "subs": 2030000, "views": 395312410, "vids": 864, "avg_v": 457537, "vsr": 0.23, "pool": "DACH_MIX", "cat": "corp", "badge": "🏛️ TV / Dev"}, {"title": "Modellbau-Koenig", "handle": "@modellbaukoenig_mbk", "url": "https://www.youtube.com/@ModellbauKoenig_MBK", "country": "DE", "published": "2017-10-19", "subs": 25300, "views": 10747590, "vids": 1900, "avg_v": 5656, "vsr": 0.22, "pool": "DACH_MIX", "cat": "corp", "badge": "🏛️ TV / Dev"}, {"title": "Brickmania TV", "handle": "@brickmaniatoys", "url": "https://www.youtube.com/@brickmaniatoys", "country": "US", "published": "2012-02-23", "subs": 73500, "views": 21960408, "vids": 1660, "avg_v": 13229, "vsr": 0.18, "pool": "DACH_MIX", "cat": "corp", "badge": "🏛️ TV / Dev"}, {"title": "Bundeswehr", "handle": "@bundeswehr", "url": "https://www.youtube.com/@Bundeswehr", "country": "DE", "published": "2006-07-17", "subs": 883000, "views": 561172510, "vids": 4042, "avg_v": 138835, "vsr": 0.16, "pool": "DACH_MIX", "cat": "corp", "badge": "🏛️ TV / Dev"}, {"title": "Jankenomics", "handle": "@jankenomics1", "url": "https://www.youtube.com/@Jankenomics1", "country": "US", "published": "2012-06-04", "subs": 3150, "views": 455552, "vids": 940, "avg_v": 484, "vsr": 0.15, "pool": "DACH_MIX", "cat": "auto", "badge": "🤖 Otomasyon"}, {"title": "Droodles Blitz", "handle": "@droodlesblitz", "url": "https://www.youtube.com/@DroodlesBlitz", "country": "US", "published": "2017-01-11", "subs": 121000, "views": 84140294, "vids": 5268, "avg_v": 15971, "vsr": 0.13, "pool": "DACH_MIX", "cat": "corp", "badge": "🏛️ TV / Dev"}, {"title": "The History Guy: History Deserves to Be Remembered", "handle": "@thehistoryguychannel", "url": "https://www.youtube.com/@TheHistoryGuyChannel", "country": "US", "published": "2017-01-29", "subs": 1650000, "views": 440852978, "vids": 2279, "avg_v": 193441, "vsr": 0.12, "pool": "DACH_MIX", "cat": "corp", "badge": "🏛️ TV / Dev"}, {"title": "Kings and Generals", "handle": "@kingsandgenerals", "url": "https://www.youtube.com/@KingsandGenerals", "country": "CA", "published": "2016-05-07", "subs": 4230000, "views": 1117941169, "vids": 2326, "avg_v": 480628, "vsr": 0.11, "pool": "DACH_MIX", "cat": "corp", "badge": "🏛️ TV / Dev"}, {"title": "SPIEGEL TV & DER SPIEGEL", "handle": "@derspiegel", "url": "https://www.youtube.com/@derspiegel", "country": "DE", "published": "2006-07-13", "subs": 2360000, "views": 2759952797, "vids": 13974, "avg_v": 197506, "vsr": 0.08, "pool": "DACH_MIX", "cat": "corp", "badge": "🏛️ TV / Dev"}, {"title": "WELT Nachrichtensender", "handle": "@weltvideotv", "url": "https://www.youtube.com/@WELTVideoTV", "country": "DE", "published": "2011-05-04", "subs": 2500000, "views": 5994123443, "vids": 89044, "avg_v": 67316, "vsr": 0.03, "pool": "DACH_MIX", "cat": "corp", "badge": "🏛️ TV / Dev"}];
+let currentFilter = 'all';
+
+function openTab(id, btn) {
+  document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById('tab-' + id).classList.add('active');
+  btn.classList.add('active');
+}
+
+function setFilter(f, btn) {
+  currentFilter = f;
+  document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  renderTable();
+}
+
+function renderTable() {
+  const q = (document.getElementById('searchBox').value || '').toLowerCase();
+  const rows = CHANNELS.filter(c => {
+    if (currentFilter === 'auto_gold' && c.cat !== 'auto_gold') return false;
+    if (currentFilter === 'FR' && c.pool !== 'FR') return false;
+    if (currentFilter === 'DACH' && !['DE','AT','CH'].includes(c.country)) return false;
+    if (currentFilter === 'corp' && c.cat !== 'corp') return false;
+    if (q && !(c.title.toLowerCase().includes(q) || c.handle.toLowerCase().includes(q) || c.country.toLowerCase().includes(q))) return false;
+    return true;
+  });
+
+  const tbody = document.getElementById('chBody');
+  tbody.innerHTML = rows.map(c => `
+    <tr>
+      <td><span class="pill ${c.cat === 'auto_gold' ? 'pill-green' : (c.cat === 'auto' ? 'pill-indigo' : 'pill-amber')}">${c.badge}</span></td>
+      <td><a href="${c.url}" target="_blank" rel="noopener">${c.title}</a><div class="muted">${c.handle}</div></td>
+      <td>${c.country}</td>
+      <td>${c.published}</td>
+      <td>${c.subs.toLocaleString('tr-TR')}</td>
+      <td>${c.avg_v.toLocaleString('tr-TR')}</td>
+      <td><strong>${c.vsr}x</strong></td>
+    </tr>
+  `).join('') || '<tr><td colspan="7" class="muted">Eşleşen kanal bulunamadı.</td></tr>';
+}
+
+renderTable();
+</script>
+</body>
+</html>
